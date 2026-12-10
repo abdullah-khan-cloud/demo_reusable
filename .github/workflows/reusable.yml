@@ -1,25 +1,19 @@
 ---
-name: Reusable workflow for build
+name: Reusable yaml
 
-on:
+on: 
     workflow_call: 
-        inputs:
-            app_name:
-              description: "Applicaion Name"
-              required: true
-              type: string
-            java_version:
-              description: "Java Version"
-              required: true
-              type: string
+        secrets:
+            DOCKER_PASSWORD: 
+                description: "Docker Hub Password"
+                required: true
 
-jobs:
-      build:
-         runs-on: ubuntu-latest
-         steps:
-            - name: checking out files
-              uses: actions/checkout@v4
-            - name: display Applicaion
-              run: echo "building ${{inputs.app_name}}"
-            - name: display java version
-              run: echo "Building java version ${{inputs.java_version}}"
+jobs: 
+    calling_secret:
+        runs-on: ubuntu-latest
+        steps:
+            - name: getting docker password
+              run: echo "secret received Successfully!!"
+              env:
+                   DOCKER_PASSWORD: ${{secrets.DOCKER_PASSWORD}}
+
