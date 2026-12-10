@@ -1,9 +1,0 @@
----
-name: building using reusable workflow
-
-on: 
-    workflow_dispatch: 
-
-jobs:
-    calling-reusable:
-      uses: ./.github/workflows/reusable.yml
