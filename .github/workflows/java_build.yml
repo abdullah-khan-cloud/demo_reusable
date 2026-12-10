@@ -1,0 +1,12 @@
+---
+name: implementing reusable 
+
+on: 
+    workflow_dispatch: 
+
+jobs:
+    build:
+      uses: ./.github/workflows/reusable.yml
+      with:
+         app_name: "Java To-Do Application"
+         java_version: '21'
