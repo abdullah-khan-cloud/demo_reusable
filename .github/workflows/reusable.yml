@@ -1,0 +1,14 @@
+---
+name: Reusable workflow for build
+
+on:
+    workflow_call: 
+
+jobs:
+      build:
+         runs-on: ubuntu-latest
+         steps:
+            - name: checking out files
+              uses: actions/checkout@v4
+            - name: build
+              run: echo "running build .........."
